@@ -1,17 +1,104 @@
 @import "tailwindcss";
 
 /* 글꼴: 컴퓨터와 휴대폰에 이미 있는 한글 글꼴을 씁니다 (바깥에서 내려받지 않음). */
+/* 색: my little day 파스텔 색입니다. bg-leaf, text-ink 처럼 이름으로 씁니다. */
 @theme {
   --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic",
     "Noto Sans KR", sans-serif;
+
+  --color-leaf: #e6f0dc; /* 메인 연두색 */
+  --color-sky: #dfeff8; /* 보조 하늘색 */
+  --color-ivory: #f7f5ec; /* 배경 아이보리 */
+  --color-ink: #4d554b; /* 글씨 진회색 */
+  --color-mute: #929a91; /* 보조 회색 */
+  --color-sage: #c9d8bc; /* 세이지 그린 */
+  --color-cream: #fff9ee; /* 크림색 */
+  --color-beige: #f1e8da; /* 연한 베이지 */
+  --color-pink: #f8e1e6; /* 파스텔 핑크 */
 }
 
 html {
   color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   /* 한글이 낱말 가운데에서 끊기지 않게 하고, 아주 긴 글자는 화면 밖으로 넘치지 않게 합니다. */
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+/* 정원 식물이 땅에서 쏙 올라오는 움직임 */
+.garden .plant {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 0.7s ease-out both;
+}
+.garden .seed {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+@keyframes grow {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden .plant,
+  .garden .seed {
+    animation: none;
+  }
+}
+
+/* 📖 나만의 책 인쇄: A5 크기, 앱 메뉴는 숨기고 책 내용만 */
+@media print {
+  @page {
+    size: A5;
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .app-shell {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .book .book-cover {
+    box-shadow: none !important;
+    min-height: 170mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .book .book-month {
+    break-before: page;
+  }
+  .book .book-day {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #e5e2d6;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }

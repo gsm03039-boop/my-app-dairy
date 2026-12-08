@@ -14,23 +14,23 @@ export type Activity = {
 export const sampleActivities: Activity[] = [
   {
     id: "3",
-    title: "동아리 발표 준비 모임",
+    title: "바이브코딩",
     date: "2026-11-05",
-    category: "모임",
-    memo: "발표 순서를 정하고 자료를 나눠 맡았다.",
+    category: "교육",
+    memo: "내 작업실 만들기",
   },
   {
     id: "2",
-    title: "저녁 달리기 3km",
+    title: "요가",
     date: "2026-11-03",
     category: "운동",
-    memo: "강변을 한 바퀴 돌았다. 끝나고 스트레칭 10분.",
+    memo: "자기 전 전신 요가 10분",
   },
   {
     id: "1",
-    title: "자격증 필기 공부 2시간",
+    title: "모순 (양귀자) 완독함",
     date: "2026-11-02",
-    category: "공부",
-    memo: "3단원 문제를 풀었다. 틀린 다섯 문제는 내일 다시 본다.",
+    category: "독서",
+    memo: "삶은 모순의 연속이다.",
   },
 ];

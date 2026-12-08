@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteDescription, siteTitle } from "@/data/site";
 import "./globals.css";
 
@@ -8,10 +8,18 @@ export const metadata: Metadata = {
   description: siteDescription,
 };
 
+// 휴대폰 화면 맞춤과 주소창 색 (배경 아이보리)
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#F7F5EC",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className="h-full antialiased">
-      <body className="min-h-full bg-stone-50 text-stone-900">{children}</body>
+      <body className="min-h-full bg-ivory text-[17px] text-ink">{children}</body>
     </html>
   );
 }
